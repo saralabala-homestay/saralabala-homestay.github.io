@@ -24,7 +24,7 @@ a.wab,button.wab{background:#1faa53;color:#fff;border:0;border-radius:6px;paddin
 <div id="app" style="display:none">
 <div class="card"><h2 data-i="newB" style="margin-top:0">নতুন বুকিং নিশ্চিত করুন</h2>
 <p class="msg" data-i="rule">হোয়াটসঅ্যাপে অতিথির সঙ্গে কথা হওয়ার পরেই এখানে তারিখ দিন।</p>
-<label data-i="what">কী বুক হচ্ছে</label><select id="sp"><option value="o1"></option><option value="o2"></option><option value="o4"></option><option value="o5"></option></select>
+<label data-i="what">কী বুক হচ্ছে</label><select id="sp"><option value="o1"></option><option value="o2"></option><option value="o3"></option><option value="o4"></option><option value="o5"></option></select>
 <div class="row"><div><label data-i="ci">চেক-ইন / অনুষ্ঠানের তারিখ</label><input id="ci" type="date"></div><div><label data-i="cit">সময় (শুরু)</label><input id="cit" type="time" value="12:00"></div></div>
 <div class="row"><div><label data-i="co">চেক-আউট তারিখ (শুধু থাকার জন্য)</label><input id="co" type="date"></div><div><label data-i="cot">সময় (শেষ)</label><input id="cot" type="time" value="11:00"></div></div>
 <label data-i="gn">অতিথির নাম</label><input id="gn"><label data-i="ph">অতিথির ফোন (হোয়াটসঅ্যাপ)</label><input id="ph" type="tel" inputmode="numeric" maxlength="14"><div class="hint" id="phint" data-i="phBad" style="display:none"></div>
@@ -37,15 +37,15 @@ a.wab,button.wab{background:#1faa53;color:#fff;border:0;border-radius:6px;paddin
 <script>
 var API="https://script.google.com/macros/s/AKfycbw74wyqAmODGFQjFGwBFQEIg2DrUH5yG6RhnRRGb5CSzlCnue-6dLtHoEecye0_TFr6/exec";
 var T={bn:{title:'Saralabala মালিকের পাতা',pin:'পিন',enter:'ঢুকুন',newB:'নতুন বুকিং নিশ্চিত করুন',rule:'হোয়াটসঅ্যাপে অতিথির সঙ্গে কথা হওয়ার পরেই এখানে তারিখ দিন।',what:'কী বুক হচ্ছে',ci:'চেক-ইন / অনুষ্ঠানের তারিখ',cit:'সময় (শুরু)',co:'চেক-আউট তারিখ (শুধু থাকার জন্য)',cot:'সময় (শেষ)',gn:'অতিথির নাম',ph:'অতিথির ফোন (হোয়াটসঅ্যাপ)',nt:'নোট (শুধু আপনার জন্য)',confirm:'বুকিং নিশ্চিত করুন',list:'নিশ্চিত বুকিং',
- o1:'ঘর ১০১',o2:'ঘর ১০২',o4:'বাগানের অনুষ্ঠান',o5:'ছাদের অনুষ্ঠান',cancel:'বাতিল',sure:'নিশ্চিত?',wa:'হোয়াটসঅ্যাপে পাঠান',
+ o1:'ঘর ১০১',o2:'ঘর ১০২',o3:'দুটি ঘরই',o4:'বাগানের অনুষ্ঠান',o5:'ছাদের অনুষ্ঠান',cancel:'বাতিল',sure:'নিশ্চিত?',wa:'হোয়াটসঅ্যাপে পাঠান',
  bad:'পিন ভুল।',locked:'বেশি ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।',net:'সংযোগ হয়নি। আবার চেষ্টা করুন।',saved:'বুকিং সেভ হয়েছে। এখন অতিথিকে জানান: ',clash:'এই তারিখে আগে থেকেই বুকিং আছে: ',date:'তারিখ ঠিক নেই।',order:'চেক-আউট চেক-ইনের পরে হতে হবে।',none:'কোনো বুকিং নেই।',askdate:'তারিখ দিন।',candone:'বুকিং বাতিল হয়েছে। অতিথিকে জানাতে: ',cwa:'বাতিলের খবর পাঠান',
  wd:'র,সো,ম,বু,বৃ,শু,শ',mo:'জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর',noapi:'সেটআপ বাকি আছে।',phBad:'সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন (শুধু ইংরেজি সংখ্যা)।'},
  en:{title:'Saralabala Owner page',pin:'PIN',enter:'Enter',newB:'Confirm a new booking',rule:'Add dates here only after you have agreed with the guest on WhatsApp.',what:'Booking for',ci:'Check-in / event date',cit:'Start time',co:'Check-out date (stays only)',cot:'End time',gn:'Guest name',ph:'Guest phone (WhatsApp)',nt:'Note (for you only)',confirm:'Confirm booking',list:'Confirmed bookings',
- o1:'Room 101',o2:'Room 102',o4:'Garden banquet',o5:'Terrace banquet',cancel:'Cancel',sure:'Sure?',wa:'Send on WhatsApp',
+ o1:'Room 101',o2:'Room 102',o3:'Both rooms',o4:'Garden banquet',o5:'Terrace banquet',cancel:'Cancel',sure:'Sure?',wa:'Send on WhatsApp',
  bad:'Wrong PIN.',locked:'Too many wrong tries. Try again in 15 minutes.',net:'Could not connect. Try again.',saved:'Booking saved. Now tell the guest: ',clash:'Already booked on: ',date:'Check the dates.',order:'Check-out must be after check-in.',none:'No bookings.',askdate:'Enter a date.',candone:'Booking cancelled. Tell the guest: ',cwa:'Send cancellation',
  wd:'Su,Mo,Tu,We,Th,Fr,Sa',mo:'January,February,March,April,May,June,July,August,September,October,November,December',noapi:'Setup is not finished yet.',phBad:'Enter a valid 10-digit mobile number (digits only).'}};
 var MAPURL='https://maps.app.goo.gl/UGwdhPE3podoYX119';
-var L='bn',PIN='',ROWS=[],CM=new Date();CM.setDate(1);
+var L='bn';try{if(localStorage.getItem('lang')==='en')L='en'}catch(e){}var PIN='',ROWS=[],CM=new Date();CM.setDate(1);
 function $(i){return document.getElementById(i)}
 function ap(){var d=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=d[e.getAttribute('data-i')]});
  ['sp','vs'].forEach(function(id){Array.from($(id).options).forEach(function(o){o.textContent=d[o.value]})});
@@ -74,14 +74,14 @@ function render(){var d=T[L],w=d.wd.split(','),mo=d.mo.split(','),sp=$('vs').val
  $('mt').textContent=mo[CM.getMonth()]+" "+CM.getFullYear();
  var h=w.map(function(x){return '<div class="w7">'+x+'</div>'}).join(''),fi=new Date(CM.getFullYear(),CM.getMonth(),1).getDay(),n=new Date(CM.getFullYear(),CM.getMonth()+1,0).getDate();
  for(var i=0;i<fi;i++)h+='<div></div>';for(var k=1;k<=n;k++){var x=f(new Date(CM.getFullYear(),CM.getMonth(),k));h+='<div class="'+(set.indexOf(x)>=0?'b':'fr')+'">'+k+'</div>'}$('cg').innerHTML=h;
- var l=ROWS.slice().sort(function(a,b){return a.checkIn<b.checkIn?-1:1}),t=f(new Date());l=l.filter(function(r){return r.checkOut>=t});
+ var l=ROWS.slice().sort(function(a,b){return a.checkIn<b.checkIn?-1:1}),t=f(new Date());l=l.filter(function(r){return r.checkOut>=t});var mg=[],used={};l.forEach(function(r,i){if(used[i])return;if(r.space==='o1'){for(var k=0;k<l.length;k++){var z=l[k];if(!used[k]&&k!==i&&z.space==='o2'&&z.checkIn===r.checkIn&&z.checkOut===r.checkOut&&z.guestName===r.guestName&&z.phone===r.phone&&z.checkInTime===r.checkInTime&&z.checkOutTime===r.checkOutTime){used[k]=1;var m=Object.assign({},r);m.space='o3';m.ids=[r.id,z.id];mg.push(m);return}}}mg.push(r)});l=mg;
  $('ls').innerHTML=l.length?'':'<p class="msg">'+d.none+'</p>';
  l.forEach(function(r){var ev=r.space==='o4'||r.space==='o5',div=document.createElement('div');div.className='bk';
   var s=document.createElement('span');s.textContent=d[r.space]+': '+r.checkIn+(r.checkInTime?' '+r.checkInTime:'')+(ev?'':' → '+r.checkOut+(r.checkOutTime?' '+r.checkOutTime:''))+(r.guestName?' · '+r.guestName:'')+(r.phone?' · '+r.phone:'');
   var bb=document.createElement('div');bb.className='bb';
   var wa=waBtn(r,msgConf(r),d.wa);if(wa)bb.appendChild(wa);
   var b=document.createElement('button');b.type='button';b.className='s';b.textContent=d.cancel;var armed=false;
-  b.onclick=function(){if(!armed){armed=true;b.textContent=d.sure;b.className='s r';b.style.color='#fff';return}post({action:'cancel',id:r.id}).then(function(j){if(j.ok){var cb=waBtn(r,msgCan(r),d.cwa);$('cm').textContent=d.candone;if(cb){$('cm').appendChild(cb)}load()}else $('am').textContent=err(j)})};
+  b.onclick=function(){if(!armed){armed=true;b.textContent=d.sure;b.className='s r';b.style.color='#fff';return}Promise.all((r.ids||[r.id]).map(function(i){return post({action:'cancel',id:i})})).then(function(js){var j=js.filter(function(x){return !x.ok})[0]||js[0];if(j.ok){var cb=waBtn(r,msgCan(r),d.cwa);$('cm').textContent=d.candone;if(cb){$('cm').appendChild(cb)}load()}else $('am').textContent=err(j)})};
   bb.appendChild(b);div.appendChild(s);div.appendChild(bb);$('ls').appendChild(div)})}
 function load(){post({action:'list'}).then(function(j){if(j.ok){ROWS=j.rows;render()}else $('am').textContent=err(j)})}
 $('go').onclick=function(){PIN=$('pin').value;$('lm').textContent='...';post({action:'list'}).then(function(j){if(j.ok){ROWS=j.rows;$('login').style.display='none';$('app').style.display='block';$('lm').textContent='';render()}else{$('lm').className='msg err';$('lm').textContent=err(j)}})};
@@ -89,7 +89,7 @@ $('pin').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click
 $('add').onclick=function(){var d=T[L];if(!$('ci').value){$('am').className='msg err';$('am').textContent=d.askdate;return}
  if(!ok10($('ph').value.trim())){$('am').className='msg err';$('am').textContent=d.phBad;$('phint').style.display='block';return}
  var q={action:'add',space:$('sp').value,checkIn:$('ci').value,checkInTime:$('cit').value,checkOut:$('co').value,checkOutTime:$('cot').value,guestName:$('gn').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()};
- $('add').disabled=true;post(q).then(function(j){$('add').disabled=false;if(j.ok){var b=waBtn(q,msgConf(q),d.wa);$('am').className='msg ok';$('am').textContent=d.saved;if(b){$('am').appendChild(b)}['ci','co','gn','ph','nt'].forEach(function(i){$(i).value=''});load()}else{$('am').className='msg err';$('am').textContent=err(j)}})};
+ $('add').disabled=true;(q.space==='o3'?post(Object.assign({},q,{space:'o1'})).then(function(j1){if(!j1.ok)return j1;return post(Object.assign({},q,{space:'o2'})).then(function(j2){if(j2.ok)return j2;return post({action:'cancel',id:j1.id}).then(function(){return j2})})}):post(q)).then(function(j){$('add').disabled=false;if(j.ok){var b=waBtn(q,msgConf(q),d.wa);$('am').className='msg ok';$('am').textContent=d.saved;if(b){$('am').appendChild(b)}['ci','co','gn','ph','nt'].forEach(function(i){$(i).value=''});load()}else{$('am').className='msg err';$('am').textContent=err(j)}})};
 function ok10(x){return /^[0-9]{10}$/.test(x)}
 $('ph').addEventListener('input',function(){var pv=$('ph').value.trim();$('phint').style.display=(pv!==''&&!ok10(pv))?'block':'none'});
 $('lang').onclick=function(){L=L==='bn'?'en':'bn';ap()};$('vs').onchange=render;
