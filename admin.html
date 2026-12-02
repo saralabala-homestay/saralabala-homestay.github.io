@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Saralabala Owner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Noto Serif Bengali','Nirmala UI',serif;background:#fbf3e3;color:#2b2b2b;line-height:1.5}
+.w{max-width:760px;margin:0 auto;padding:14px}h1{font-size:22px;color:#2f4f2f;margin:6px 0}h2{font-size:18px;color:#2f4f2f;margin:18px 0 8px}
+.card{background:#fff;border:1px solid #e5d8b8;border-radius:10px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:14px;color:#555;margin-top:8px}input,select,textarea{width:100%;padding:10px;border:1px solid #ccb98a;border-radius:6px;font-size:16px;font-family:inherit;background:#fffdf8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row>*{min-width:0}
+button{background:#2f4f2f;color:#fff;border:0;border-radius:6px;padding:11px 18px;font-size:16px;cursor:pointer;font-family:inherit;margin-top:12px}
+button.s{background:#fff;color:#2f4f2f;border:1px solid #2f4f2f;padding:5px 12px;margin:0;font-size:14px}button.r{background:#a33}
+a.wab,button.wab{background:#1faa53;color:#fff;border:0;border-radius:6px;padding:5px 12px;font-size:14px;text-decoration:none;font-family:inherit;white-space:nowrap}
+.msg{margin-top:10px;font-size:15px}.hint{color:#a33;font-size:13px;margin-top:2px}.err{color:#a33}.ok{color:#2f6b2f}
+.bk{border-top:1px solid #eee;padding:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;flex-wrap:wrap;overflow-wrap:anywhere}
+.bb{display:flex;gap:6px;align-items:center}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg div{padding:7px 0;border-radius:6px;font-size:15px}.cg .w7{font-size:12px;color:#777;padding:2px 0}
+.fr{background:#e9f3e3}.b{background:#d9a3a3;color:#fff}.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.hd button{margin:0;padding:3px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top h1{word-break:break-word}
+@media(max-width:480px){.row{grid-template-columns:1fr}.cg div{padding:5px 0;font-size:13px}.w{padding:10px}.card{padding:10px}}
+</style></head><body><div class="w">
+<div class="top"><h1 data-i="title">Saralabala মালিকের পাতা</h1><button class="s" id="lang" type="button">English</button></div>
+<div id="login" class="card"><label data-i="pin">পিন</label><input id="pin" type="password" autocomplete="off" inputmode="text"><button id="go" type="button" data-i="enter">ঢুকুন</button><div id="lm" class="msg"></div></div>
+<div id="app" style="display:none">
+<div class="card"><h2 data-i="newB" style="margin-top:0">নতুন বুকিং নিশ্চিত করুন</h2>
+<p class="msg" data-i="rule">হোয়াটসঅ্যাপে অতিথির সঙ্গে কথা হওয়ার পরেই এখানে তারিখ দিন।</p>
+<label data-i="what">কী বুক হচ্ছে</label><select id="sp"><option value="o1"></option><option value="o2"></option><option value="o4"></option><option value="o5"></option></select>
+<div class="row"><div><label data-i="ci">চেক-ইন / অনুষ্ঠানের তারিখ</label><input id="ci" type="date"></div><div><label data-i="cit">সময় (শুরু)</label><input id="cit" type="time" value="12:00"></div></div>
+<div class="row"><div><label data-i="co">চেক-আউট তারিখ (শুধু থাকার জন্য)</label><input id="co" type="date"></div><div><label data-i="cot">সময় (শেষ)</label><input id="cot" type="time" value="11:00"></div></div>
+<label data-i="gn">অতিথির নাম</label><input id="gn"><label data-i="ph">অতিথির ফোন (হোয়াটসঅ্যাপ)</label><input id="ph" type="tel" inputmode="numeric" maxlength="14"><div class="hint" id="phint" data-i="phBad" style="display:none"></div>
+<label data-i="nt">নোট (শুধু আপনার জন্য)</label><input id="nt">
+<button id="add" type="button" data-i="confirm">বুকিং নিশ্চিত করুন</button><div id="am" class="msg"></div></div>
+<div class="card"><div class="hd"><button class="s" id="pm" type="button">&lsaquo;</button><b id="mt"></b><button class="s" id="nm" type="button">&rsaquo;</button></div>
+<label data-i="what">কী বুক হচ্ছে</label><select id="vs"><option value="o1"></option><option value="o2"></option><option value="o4"></option><option value="o5"></option></select><div class="cg" id="cg" style="margin-top:10px"></div></div>
+<div class="card"><h2 data-i="list" style="margin-top:0">নিশ্চিত বুকিং</h2><div id="ls"></div><div id="cm" class="msg"></div></div>
+</div></div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbw74wyqAmODGFQjFGwBFQEIg2DrUH5yG6RhnRRGb5CSzlCnue-6dLtHoEecye0_TFr6/exec";
+var T={bn:{title:'Saralabala মালিকের পাতা',pin:'পিন',enter:'ঢুকুন',newB:'নতুন বুকিং নিশ্চিত করুন',rule:'হোয়াটসঅ্যাপে অতিথির সঙ্গে কথা হওয়ার পরেই এখানে তারিখ দিন।',what:'কী বুক হচ্ছে',ci:'চেক-ইন / অনুষ্ঠানের তারিখ',cit:'সময় (শুরু)',co:'চেক-আউট তারিখ (শুধু থাকার জন্য)',cot:'সময় (শেষ)',gn:'অতিথির নাম',ph:'অতিথির ফোন (হোয়াটসঅ্যাপ)',nt:'নোট (শুধু আপনার জন্য)',confirm:'বুকিং নিশ্চিত করুন',list:'নিশ্চিত বুকিং',
+ o1:'ঘর ১০১',o2:'ঘর ১০২',o4:'বাগানের অনুষ্ঠান',o5:'ছাদের অনুষ্ঠান',cancel:'বাতিল',sure:'নিশ্চিত?',wa:'হোয়াটসঅ্যাপে পাঠান',
+ bad:'পিন ভুল।',locked:'বেশি ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।',net:'সংযোগ হয়নি। আবার চেষ্টা করুন।',saved:'বুকিং সেভ হয়েছে। এখন অতিথিকে জানান: ',clash:'এই তারিখে আগে থেকেই বুকিং আছে: ',date:'তারিখ ঠিক নেই।',order:'চেক-আউট চেক-ইনের পরে হতে হবে।',none:'কোনো বুকিং নেই।',askdate:'তারিখ দিন।',candone:'বুকিং বাতিল হয়েছে। অতিথিকে জানাতে: ',cwa:'বাতিলের খবর পাঠান',
+ wd:'র,সো,ম,বু,বৃ,শু,শ',mo:'জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর',noapi:'সেটআপ বাকি আছে।',phBad:'সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন (শুধু ইংরেজি সংখ্যা)।'},
+ en:{title:'Saralabala Owner page',pin:'PIN',enter:'Enter',newB:'Confirm a new booking',rule:'Add dates here only after you have agreed with the guest on WhatsApp.',what:'Booking for',ci:'Check-in / event date',cit:'Start time',co:'Check-out date (stays only)',cot:'End time',gn:'Guest name',ph:'Guest phone (WhatsApp)',nt:'Note (for you only)',confirm:'Confirm booking',list:'Confirmed bookings',
+ o1:'Room 101',o2:'Room 102',o4:'Garden banquet',o5:'Terrace banquet',cancel:'Cancel',sure:'Sure?',wa:'Send on WhatsApp',
+ bad:'Wrong PIN.',locked:'Too many wrong tries. Try again in 15 minutes.',net:'Could not connect. Try again.',saved:'Booking saved. Now tell the guest: ',clash:'Already booked on: ',date:'Check the dates.',order:'Check-out must be after check-in.',none:'No bookings.',askdate:'Enter a date.',candone:'Booking cancelled. Tell the guest: ',cwa:'Send cancellation',
+ wd:'Su,Mo,Tu,We,Th,Fr,Sa',mo:'January,February,March,April,May,June,July,August,September,October,November,December',noapi:'Setup is not finished yet.',phBad:'Enter a valid 10-digit mobile number (digits only).'}};
+var MAPURL='https://maps.app.goo.gl/UGwdhPE3podoYX119';
+var L='bn',PIN='',ROWS=[],CM=new Date();CM.setDate(1);
+function $(i){return document.getElementById(i)}
+function ap(){var d=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=d[e.getAttribute('data-i')]});
+ ['sp','vs'].forEach(function(id){Array.from($(id).options).forEach(function(o){o.textContent=d[o.value]})});
+ $('lang').textContent=L==='bn'?'English':'বাংলা';render()}
+function post(o){if(!API)return Promise.resolve({ok:false,error:'noapi'});o.pin=PIN;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json()}).catch(function(){return {ok:false,error:'net'}})}
+function err(j){var d=T[L];return j.error==='pin'?d.bad:d[j.error]?d[j.error]+(j.date||''):d.net}
+function days(a,b,ev){var o=[],x=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');if(ev||e<=x)return [a];while(x<e){o.push(f(x));x.setDate(x.getDate()+1)}return o}
+function f(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function waNum(p){var d=(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;return d.length>=11?d:''}
+function msgConf(r){var ev=r.space==='o4'||r.space==='o5',nm=r.guestName||'';
+ var bn='প্রিয় '+(nm||'অতিথি')+',\nসরলাবালা হোমস্টেতে আপনার বুকিং নিশ্চিত করা হয়েছে।\nবুকিং: '+T.bn[r.space]+'\n';
+ bn+=ev?('তারিখ: '+r.checkIn+', '+r.checkInTime+' থেকে '+r.checkOutTime+'\n'):('চেক-ইন: '+r.checkIn+', '+r.checkInTime+'\nচেক-আউট: '+r.checkOut+', '+r.checkOutTime+'\n');
+ bn+='ঠিকানা: পাঁচথুপি রক্ষাকালী তলা, বাজার পাড়া, মুর্শিদাবাদ, পশ্চিমবঙ্গ ৭৪২১৬১\nম্যাপ: '+MAPURL+'\nকোনো পরিবর্তন দরকার হলে এই হোয়াটসঅ্যাপেই জানাবেন।\n- সরলাবালা হোমস্টে';
+ var en='Dear '+(nm||'Guest')+',\nYour booking at Saralabala Homestay is confirmed.\nBooking: '+T.en[r.space]+'\n';
+ en+=ev?('Date: '+r.checkIn+', from '+r.checkInTime+' to '+r.checkOutTime+'\n'):('Check-in: '+r.checkIn+', '+r.checkInTime+'\nCheck-out: '+r.checkOut+', '+r.checkOutTime+'\n');
+ en+='Address: Panchthupi Rakkha Kali Tala, Bazar Para, Murshidabad, West Bengal 742161\nMap: '+MAPURL+'\nIf you need to change anything, just message us here on WhatsApp.\n- Saralabala Homestay';
+ return bn+'\n----------\n'+en}
+function msgCan(r){var ev=r.space==='o4'||r.space==='o5',nm=r.guestName||'',dts=ev?r.checkIn:(r.checkIn+' - '+r.checkOut);
+ var bn='প্রিয় '+(nm||'অতিথি')+',\nদুঃখিত, আপনার বুকিং ('+T.bn[r.space]+', '+dts+') বাতিল করা হয়েছে। প্রয়োজনে এই হোয়াটসঅ্যাপেই জানাবেন।\n- সরলাবালা হোমস্টে';
+ var en='Dear '+(nm||'Guest')+',\nWe are sorry, your booking at Saralabala Homestay ('+T.en[r.space]+', '+dts+') is cancelled. For anything else, message us here on WhatsApp.\n- Saralabala Homestay';
+ return bn+'\n----------\n'+en}
+function waLink(r,msg){var n=waNum(r.phone);return n?('https://wa.me/'+n+'?text='+encodeURIComponent(msg)):''}
+function waBtn(r,msg,label){var u=waLink(r,msg);if(!u)return null;var a=document.createElement('a');a.className='wab';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=label;return a}
+function render(){var d=T[L],w=d.wd.split(','),mo=d.mo.split(','),sp=$('vs').value,set=[];
+ ROWS.forEach(function(r){if(r.space===sp)days(r.checkIn,r.checkOut,sp==='o4'||sp==='o5').forEach(function(x){set.push(x)})});
+ $('mt').textContent=mo[CM.getMonth()]+" "+CM.getFullYear();
+ var h=w.map(function(x){return '<div class="w7">'+x+'</div>'}).join(''),fi=new Date(CM.getFullYear(),CM.getMonth(),1).getDay(),n=new Date(CM.getFullYear(),CM.getMonth()+1,0).getDate();
+ for(var i=0;i<fi;i++)h+='<div></div>';for(var k=1;k<=n;k++){var x=f(new Date(CM.getFullYear(),CM.getMonth(),k));h+='<div class="'+(set.indexOf(x)>=0?'b':'fr')+'">'+k+'</div>'}$('cg').innerHTML=h;
+ var l=ROWS.slice().sort(function(a,b){return a.checkIn<b.checkIn?-1:1}),t=f(new Date());l=l.filter(function(r){return r.checkOut>=t});
+ $('ls').innerHTML=l.length?'':'<p class="msg">'+d.none+'</p>';
+ l.forEach(function(r){var ev=r.space==='o4'||r.space==='o5',div=document.createElement('div');div.className='bk';
+  var s=document.createElement('span');s.textContent=d[r.space]+': '+r.checkIn+(r.checkInTime?' '+r.checkInTime:'')+(ev?'':' → '+r.checkOut+(r.checkOutTime?' '+r.checkOutTime:''))+(r.guestName?' · '+r.guestName:'')+(r.phone?' · '+r.phone:'');
+  var bb=document.createElement('div');bb.className='bb';
+  var wa=waBtn(r,msgConf(r),d.wa);if(wa)bb.appendChild(wa);
+  var b=document.createElement('button');b.type='button';b.className='s';b.textContent=d.cancel;var armed=false;
+  b.onclick=function(){if(!armed){armed=true;b.textContent=d.sure;b.className='s r';b.style.color='#fff';return}post({action:'cancel',id:r.id}).then(function(j){if(j.ok){var cb=waBtn(r,msgCan(r),d.cwa);$('cm').textContent=d.candone;if(cb){$('cm').appendChild(cb)}load()}else $('am').textContent=err(j)})};
+  bb.appendChild(b);div.appendChild(s);div.appendChild(bb);$('ls').appendChild(div)})}
+function load(){post({action:'list'}).then(function(j){if(j.ok){ROWS=j.rows;render()}else $('am').textContent=err(j)})}
+$('go').onclick=function(){PIN=$('pin').value;$('lm').textContent='...';post({action:'list'}).then(function(j){if(j.ok){ROWS=j.rows;$('login').style.display='none';$('app').style.display='block';$('lm').textContent='';render()}else{$('lm').className='msg err';$('lm').textContent=err(j)}})};
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
+$('add').onclick=function(){var d=T[L];if(!$('ci').value){$('am').className='msg err';$('am').textContent=d.askdate;return}
+ if(!ok10($('ph').value.trim())){$('am').className='msg err';$('am').textContent=d.phBad;$('phint').style.display='block';return}
+ var q={action:'add',space:$('sp').value,checkIn:$('ci').value,checkInTime:$('cit').value,checkOut:$('co').value,checkOutTime:$('cot').value,guestName:$('gn').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()};
+ $('add').disabled=true;post(q).then(function(j){$('add').disabled=false;if(j.ok){var b=waBtn(q,msgConf(q),d.wa);$('am').className='msg ok';$('am').textContent=d.saved;if(b){$('am').appendChild(b)}['ci','co','gn','ph','nt'].forEach(function(i){$(i).value=''});load()}else{$('am').className='msg err';$('am').textContent=err(j)}})};
+function ok10(x){return /^[0-9]{10}$/.test(x)}
+$('ph').addEventListener('input',function(){var pv=$('ph').value.trim();$('phint').style.display=(pv!==''&&!ok10(pv))?'block':'none'});
+$('lang').onclick=function(){L=L==='bn'?'en':'bn';ap()};$('vs').onchange=render;
+$('pm').onclick=function(){CM.setMonth(CM.getMonth()-1);render()};$('nm').onclick=function(){CM.setMonth(CM.getMonth()+1);render()};
+ap();
+</script></body></html>
